@@ -48,13 +48,12 @@ export function AllEventSearch({
     setDraftPlace("");
   };
 
-    //for mobile date
-    const dateLabel =
+  //for mobile date
+  const dateLabel =
     months.find((m) => m.value === draftDate)?.label ?? "Any date";
 
-    //desktop date
-    const dateLabel2 = 
-    months.find((m) => m.value === date)?.label ?? "Any date";
+  //desktop date
+  const dateLabel2 = months.find((m) => m.value === date)?.label ?? "Any date";
 
   return (
     <div>
@@ -158,7 +157,8 @@ export function AllEventSearch({
 
         {/* Clear filter */}
         <button
-          className="text-[#3D37F1] font-bold text-[16px] mt-3"
+          className="text-[#3D37F1] font-bold text-[16px] mt-3 cursor-pointer hover:text-brand-light-text transition-all
+      duration-300 ease-out"
           onClick={clearFilters}
         >
           Clear filters
@@ -300,8 +300,8 @@ export function AllEventSearch({
             {/* Clear filter */}
             <div className="flex justify-between items-center mt-5 gap-3">
               <button
-                className="text-[#3D37F1] font-semibold text-[16px] mt-3 border-2 border-[#3D37F1] py-3 px-7 rounded-3xl cursor-pointer
-            "
+                className="text-[#3D37F3] font-semibold text-[16px] mt-3 border-2 border-[#3D37F1] py-3 px-7 rounded-3xl 
+                cursor-pointer"
                 onClick={clearDrafts}
               >
                 Clear filters

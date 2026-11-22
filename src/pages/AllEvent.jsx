@@ -114,12 +114,9 @@ function AllEvent() {
             </div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 md:grid-col-2 lg:gap-10 xl:gap-15 gap-4">
-              {visibleEvents.map((event, index) => (
+              {visibleEvents.map((event) => (
                 <div>
-                  <div
-                    key={event.id}
-                    className={index >= 3 ? "hidden lg:block" : ""}
-                  >
+                  <div key={event.id}>
                     <EventCard event={event} />
                   </div>
                 </div>
