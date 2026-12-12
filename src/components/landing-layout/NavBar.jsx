@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 
+const MotionLink = motion.create(Link);
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -17,8 +19,6 @@ export function Navbar() {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
-
-  const MotionLink = motion.create(Link); // lets a router Link animate
 
   const ease = [0.76, 0, 0.24, 1];
 
@@ -95,11 +95,12 @@ export function Navbar() {
           </a>
 
           {/*nav button*/}
-          <div>
-            <button className="text-white xl:text-[24px] lg:text-[18px] font-regular border-2 border-white py-1 px-5 rounded-2xl transition-all duration-300 ease-out hover:-translate-y-1 active:translate-y-0 hover:brightness-110  cursor-pointer ">
-              Login
-            </button>
-          </div>
+          <Link
+            to="/auth-page/login"
+            className="text-white xl:text-[24px] lg:text-[18px] font-regular border-2 border-white py-1 px-5 rounded-2xl transition-all duration-300 ease-out hover:-translate-y-1 active:translate-y-0 hover:brightness-110  cursor-pointer"
+          >
+            Login
+          </Link>
         </div>
       </nav>
 
@@ -179,13 +180,14 @@ export function Navbar() {
                   Contact
                 </motion.button>
 
-                <motion.button
+                <MotionLink
+                  to="/auth-page/login"
                   variants={itemVariants}
                   whileTap={{ scale: 0.97 }}
-                  className="mt-8 rounded-2xl bg-brand-secondary py-3 text-[16px] font-semibold text-white cursor-pointer"
+                  className="mt-8 block rounded-2xl bg-brand-secondary py-3 text-center text-[16px] font-semibold text-white"
                 >
                   Login
-                </motion.button>
+                </MotionLink>
               </div>
             </motion.nav>
           )}

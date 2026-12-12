@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import createHolder from "../../assets/createHolder.png";
 
 export function CreateYourEvent() {
@@ -32,10 +33,10 @@ export function CreateYourEvent() {
       <div
         className={`transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] bg-[#EEE1FF] 
           flex md:flex-row flex-col-reverse justify-center items-center mt-5 mb-10 px-5 ${
-          isVisible
-            ? "translate-x-0 translate-y-0 opacity-100"
-            : "translate-x-[-60px] translate-y-[20px] scale-[0.98] opacity-0"
-        }`}
+            isVisible
+              ? "translate-x-0 translate-y-0 opacity-100"
+              : "translate-x-[-60px] translate-y-[20px] scale-[0.98] opacity-0"
+          }`}
       >
         {/* image */}
         <div className="xl:w-1/3 md:w-1/2 w-full">
@@ -50,16 +51,20 @@ export function CreateYourEvent() {
           `}
             alt=""
           />
-        </div> 
+        </div>
 
         {/* content */}
-        <div className={`md:w-1/2 w-full md:pl-30 lg:pl-5 flex flex-col md:items-start items-center justify-center lg:py-8 py-5 mb-3
+        <div
+          className={`md:w-1/2 w-full md:pl-30 lg:pl-5 flex flex-col md:items-start items-center justify-center lg:py-8 py-5 mb-3
          transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] delay-300 ${
-          isVisible
-            ? "translate-x-0 translate-y-0 opacity-100"
-            : "translate-x-[-60px] translate-y-[20px] scale-[0.98] opacity-0"
-        }`}>
-          <h1 className="lg:text-[30px] text-[20px] font-bold">Make your own Event </h1>
+           isVisible
+             ? "translate-x-0 translate-y-0 opacity-100"
+             : "translate-x-[-60px] translate-y-[20px] scale-[0.98] opacity-0"
+         }`}
+        >
+          <h1 className="lg:text-[30px] text-[20px] font-bold">
+            Make your own Event{" "}
+          </h1>
           <p className="lg:w-[50%] md:w-[70%] w-full lg:text-[14px] text-[12px]">
             Create, customize, and share your event with your audience.
             Everything you need is in one place.
@@ -67,7 +72,7 @@ export function CreateYourEvent() {
 
           {/* Create event button */}
           <div
-      className="flex justify-center items-center mt-2
+            className="flex justify-center items-center mt-2
       group/button       
       text-[18px]
       font-medium
@@ -78,7 +83,8 @@ export function CreateYourEvent() {
       hover:border-brand-primary/30
       hover:bg-brand-secondary[0.2]"
           >
-            <button
+            <Link
+              to="/auth-page/sign-up"
               className="
         flex 
         items-center
@@ -96,12 +102,10 @@ export function CreateYourEvent() {
       "
             >
               Create Events
-            </button>
+            </Link>
           </div>
         </div>
       </div>
     </div>
   );
 }
-
-
